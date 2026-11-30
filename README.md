@@ -1,34 +1,49 @@
+<div align="center">
+
+<img src="build/icon.png" alt="Porty logosu" width="112">
+
 # Porty
 
 **Hangi port neye hizmet ediyor, kime bağlı, hangisi boş?**
 
-Porty, bilgisayarındaki ve sunucularındaki açık portları tek ekranda gösteren bir masaüstü uygulamasıdır. Çok sayıda
-servis çalıştıran geliştiriciler için: neyin nerede dinlediğini, kimin kime bağlandığını ve yeni projen için hangi
-portun uygun olduğunu bir bakışta görürsün.
+Bilgisayarındaki ve sunucularındaki açık portları tek ekranda gösteren masaüstü uygulaması.
+
+[![Testler](https://github.com/Akerdogmus/porty/actions/workflows/ci.yml/badge.svg)](https://github.com/Akerdogmus/porty/actions/workflows/ci.yml)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.2.0-B7F04A)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20(deneysel)-6CB6FF)
+[![Lisans](https://img.shields.io/badge/lisans-MIT-B39DFF)](LICENSE)
+[![Claude Code ile geliştirildi](https://img.shields.io/badge/Claude%20Code-ile%20geli%C5%9Ftirildi-FFB347)](#emeği-geçenler-ve-uyarı)
+
+[Neler yapar](#neler-yapar) · [Ekran görüntüleri](#ekran-görüntüleri) · [Kurulum](#kurulum) · [Kullanım](#kullanım) · [Veri ve gizlilik](#veri-ve-gizlilik) · [Sürüm notları](CHANGELOG.md)
+
+</div>
 
 ![Portlar ekranı](docs/screenshots/ports.png)
 
+Çok sayıda servis çalıştıran geliştiriciler için: neyin nerede dinlediğini, kimin kime bağlandığını ve yeni projen için hangi portun uygun olduğunu bir bakışta görürsün.
+
+## Tanıtım videosu
+
 https://github.com/user-attachments/assets/b0cdeb71-f6be-42c1-a53b-9c7c7960d584
 
-> **Not:** Porty, yapay zekâ ile geliştirilmiş bir uygulamadır. Kullanmadan önce [Emeği geçenler ve uyarı](#emeği-geçenler-ve-uyarı) bölümünü oku.
+> [!NOTE]
+> Porty, yapay zekâ ile geliştirilmiş bir uygulamadır. Kullanmadan önce [Emeği geçenler ve uyarı](#emeği-geçenler-ve-uyarı) bölümünü oku.
 
-## Ne yapar
+## Neler yapar
 
-- **Her portu tanır.** Portu hangi uygulamanın açtığını, ne çalıştırdığını ve ağa açık olup olmadığını sade bir dille
-  söyler. Portlar türüne göre gruplanır: VS Code, geliştirme sunucuları, veritabanları, Docker, tarayıcı, sistem.
-- **Ön yüz mü, API mi ayırır.** Sayfa sunan portlar "Ön yüz", sunmayanlar "API" olarak etiketlenir. Ön yüzü tarayıcıda,
-  API'nin belgelerini (`/docs`, `/swagger`) tek tıkla açarsın.
-- **Kendi adlarını verirsin.** "8020 = Mağaza ön yüz" gibi bir ad ve not yaz; liste artık senin adlarınla görünür.
-- **Bağlantıları haritalar.** Hangi servisin hangisine bağlandığını bir servis haritasında gösterir.
-- **Boş port önerir.** Yeni projen için çakışmayan, gerçekten bağlanılabilen portları bulur; istersen ayırırsın.
-- **Gereksiz servisleri kapatır.** Uzun süredir bağlantı almayan servisleri "boşta" olarak işaretler; süreci
-  uygulamadan sonlandırabilirsin.
-- **Değişiklikleri haber verir.** Yeni bir port açıldığında ya da bir port ağa açık hale geldiğinde bildirim gösterir.
-- **Docker'ı çözer.** Docker'ın yayınladığı portlarda konteyner adını, imajını ve compose projesini gösterir.
-- **Sunucularını da izler.** Linux sunucularını SSH üzerinden aynı ekranda görürsün.
-- **Dışa aktarır.** Port listesini CSV ya da Markdown olarak kaydeder.
-- **Yerel bir asistanı var.** Portlar ve ağ komutları hakkında soru sorabileceğin, bilgisayarında çalışan küçük bir
-  yapay zekâ modeli.
+| | Özellik | Ne sağlar |
+|:-:|---|---|
+| 🔎 | **Her portu tanır** | Portu hangi uygulamanın açtığını, ne çalıştırdığını ve ağa açık olup olmadığını sade bir dille söyler. Portlar türüne göre gruplanır: VS Code, geliştirme sunucuları, veritabanları, Docker, tarayıcı, sistem. |
+| 🧭 | **Ön yüz mü, API mi ayırır** | Sayfa sunan portlar "Ön yüz", sunmayanlar "API" olarak etiketlenir. Ön yüzü tarayıcıda, API'nin belgelerini (`/docs`, `/swagger`) tek tıkla açarsın. |
+| 🏷️ | **Kendi adlarını verirsin** | "8020 = Mağaza ön yüz" gibi bir ad ve not yaz; liste artık senin adlarınla görünür. |
+| 🕸️ | **Bağlantıları haritalar** | Hangi servisin hangisine bağlandığını bir servis haritasında gösterir. |
+| 🎯 | **Boş port önerir** | Yeni projen için çakışmayan, gerçekten bağlanılabilen portları bulur; istersen ayırırsın. |
+| 🧹 | **Gereksiz servisleri kapatır** | Uzun süredir bağlantı almayan servisleri "boşta" olarak işaretler; süreci uygulamadan sonlandırabilirsin. |
+| 🔔 | **Değişiklikleri haber verir** | Yeni bir port açıldığında ya da bir port ağa açık hale geldiğinde bildirim gösterir. |
+| 🐳 | **Docker'ı çözer** | Docker'ın yayınladığı portlarda konteyner adını, imajını ve compose projesini gösterir. |
+| 🖥️ | **Sunucularını da izler** | Linux sunucularını SSH üzerinden aynı ekranda görürsün; parola saklamaz, sunucuya bir şey kurmaz. |
+| 📤 | **Dışa aktarır** | Port listesini CSV ya da Markdown olarak kaydeder. |
+| 🤖 | **Yerel bir asistanı var** | Portlar ve ağ komutları hakkında soru sorabileceğin, bilgisayarında çalışan küçük bir yapay zekâ modeli. |
 
 ## Ekran görüntüleri
 
