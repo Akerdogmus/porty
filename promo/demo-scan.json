@@ -1,0 +1,752 @@
+{
+ "demo": {
+  "http": {
+   "3000": {
+    "role": "frontend",
+    "scheme": "http",
+    "status": 200,
+    "type": "text/html",
+    "server": "Next.js",
+    "path": "/",
+    "title": "Shop · Ana sayfa",
+    "docs": ""
+   },
+   "5173": {
+    "role": "frontend",
+    "scheme": "http",
+    "status": 200,
+    "type": "text/html",
+    "server": "Vite",
+    "path": "/",
+    "title": "Yönetim Paneli",
+    "docs": ""
+   },
+   "8000": {
+    "role": "backend",
+    "scheme": "http",
+    "status": 200,
+    "type": "application/json",
+    "server": "uvicorn",
+    "path": "/",
+    "title": "",
+    "docs": "/docs"
+   },
+   "8080": {
+    "role": "backend",
+    "scheme": "http",
+    "status": 404,
+    "type": "application/json",
+    "server": "Express",
+    "path": "/",
+    "title": "",
+    "docs": "/api-docs"
+   },
+   "9000": {
+    "role": "frontend",
+    "scheme": "http",
+    "status": 200,
+    "type": "text/html",
+    "server": "MinIO",
+    "path": "/",
+    "title": "MinIO Console",
+    "docs": ""
+   },
+   "15672": {
+    "role": "frontend",
+    "scheme": "http",
+    "status": 200,
+    "type": "text/html",
+    "server": "Cowboy",
+    "path": "/",
+    "title": "RabbitMQ Management",
+    "docs": ""
+   }
+  },
+  "labels": {
+   "3000": {
+    "name": "Mağaza ön yüz",
+    "note": ""
+   },
+   "5173": {
+    "name": "Yönetim paneli",
+    "note": ""
+   },
+   "8000": {
+    "name": "Öneri servisi",
+    "note": ""
+   },
+   "8080": {
+    "name": "Mağaza API",
+    "note": "canlıya çıkmadan kapat"
+   }
+  },
+  "containers": {
+   "5672": {
+    "name": "shop-rabbitmq-1",
+    "image": "rabbitmq:3-management",
+    "project": "shop",
+    "service": "rabbitmq",
+    "status": "Up 3 hours",
+    "containerPort": 5672
+   },
+   "9000": {
+    "name": "shop-minio-1",
+    "image": "minio/minio:latest",
+    "project": "shop",
+    "service": "minio",
+    "status": "Up 3 hours",
+    "containerPort": 9000
+   },
+   "15672": {
+    "name": "shop-rabbitmq-1",
+    "image": "rabbitmq:3-management",
+    "project": "shop",
+    "service": "rabbitmq",
+    "status": "Up 3 hours",
+    "containerPort": 15672
+   }
+  },
+  "changes": [
+   {
+    "type": "exposed",
+    "port": 8000,
+    "proto": "TCP",
+    "app": "Öneri servisi",
+    "exposed": true,
+    "ago": 40
+   },
+   {
+    "type": "open",
+    "port": 5173,
+    "proto": "TCP",
+    "app": "Yönetim paneli",
+    "exposed": false,
+    "ago": 310
+   },
+   {
+    "type": "closed",
+    "port": 4200,
+    "proto": "TCP",
+    "app": "node.exe",
+    "exposed": false,
+    "ago": 900
+   }
+  ],
+  "hosts": [
+   {
+    "id": "hdemo000001",
+    "name": "Üretim sunucusu",
+    "target": "deploy@shop-prod",
+    "port": null
+   },
+   {
+    "id": "hdemo000002",
+    "name": "Test sunucusu",
+    "target": "deploy@shop-staging",
+    "port": 2222
+   }
+  ]
+ },
+ "platform": "win32",
+ "isAdmin": false,
+ "hostname": "DEV-PC",
+ "osLabel": "Microsoft Windows 11 Pro",
+ "scannedAt": 0,
+ "localAddrs": [
+  "127.0.0.1",
+  "::1",
+  "0.0.0.0",
+  "::",
+  "192.168.1.24"
+ ],
+ "excludedRanges": [],
+ "processes": {
+  "4": {
+   "pid": 4,
+   "ppid": 1,
+   "name": "System",
+   "path": null,
+   "cmd": null,
+   "started": "2026-11-12T08:30:00Z",
+   "user": "SYSTEM",
+   "services": []
+  },
+  "900": {
+   "pid": 900,
+   "ppid": 1,
+   "name": "svchost.exe",
+   "path": "C:\\Windows\\System32\\svchost.exe",
+   "cmd": "C:\\Windows\\System32\\svchost.exe -k RPCSS -p",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "SYSTEM",
+   "services": [
+    "RpcSs"
+   ]
+  },
+  "1200": {
+   "pid": 1200,
+   "ppid": 1,
+   "name": "spoolsv.exe",
+   "path": "C:\\Windows\\System32\\spoolsv.exe",
+   "cmd": "C:\\Windows\\System32\\spoolsv.exe",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "SYSTEM",
+   "services": []
+  },
+  "2000": {
+   "pid": 2000,
+   "ppid": 1,
+   "name": "powershell.exe",
+   "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "cmd": "powershell.exe",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "dev",
+   "services": []
+  },
+  "3000": {
+   "pid": 3000,
+   "ppid": 2000,
+   "name": "node.exe",
+   "path": "C:\\Program Files\\nodejs\\node.exe",
+   "cmd": "\"C:\\Program Files\\nodejs\\node.exe\" C:\\Users\\dev\\projects\\shop-web\\node_modules\\next\\dist\\bin\\next dev -p 3000",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "dev",
+   "services": []
+  },
+  "3100": {
+   "pid": 3100,
+   "ppid": 2000,
+   "name": "node.exe",
+   "path": "C:\\Program Files\\nodejs\\node.exe",
+   "cmd": "\"C:\\Program Files\\nodejs\\node.exe\" C:\\Users\\dev\\projects\\admin-panel\\node_modules\\vite\\bin\\vite.js --port 5173",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "dev",
+   "services": []
+  },
+  "3200": {
+   "pid": 3200,
+   "ppid": 2000,
+   "name": "node.exe",
+   "path": "C:\\Program Files\\nodejs\\node.exe",
+   "cmd": "\"C:\\Program Files\\nodejs\\node.exe\" C:\\Users\\dev\\projects\\shop-api\\server.js --port 8080",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "dev",
+   "services": []
+  },
+  "3300": {
+   "pid": 3300,
+   "ppid": 2000,
+   "name": "python.exe",
+   "path": "C:\\Users\\dev\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+   "cmd": "python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "dev",
+   "services": []
+  },
+  "4000": {
+   "pid": 4000,
+   "ppid": 1,
+   "name": "postgres.exe",
+   "path": "C:\\Program Files\\PostgreSQL\\16\\bin\\postgres.exe",
+   "cmd": "\"C:\\Program Files\\PostgreSQL\\16\\bin\\postgres.exe\" -D \"C:\\Program Files\\PostgreSQL\\16\\data\"",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "dev",
+   "services": []
+  },
+  "4100": {
+   "pid": 4100,
+   "ppid": 1,
+   "name": "redis-server.exe",
+   "path": "C:\\Program Files\\Redis\\redis-server.exe",
+   "cmd": "redis-server.exe --port 6379",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "dev",
+   "services": []
+  },
+  "4200": {
+   "pid": 4200,
+   "ppid": 1,
+   "name": "mongod.exe",
+   "path": "C:\\Program Files\\MongoDB\\Server\\7.0\\bin\\mongod.exe",
+   "cmd": "mongod.exe --dbpath C:\\data\\db --port 27017",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "dev",
+   "services": []
+  },
+  "4300": {
+   "pid": 4300,
+   "ppid": 1,
+   "name": "ollama.exe",
+   "path": "C:\\Users\\dev\\AppData\\Local\\Programs\\Ollama\\ollama.exe",
+   "cmd": "ollama.exe serve",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "dev",
+   "services": []
+  },
+  "5000": {
+   "pid": 5000,
+   "ppid": 1,
+   "name": "com.docker.backend.exe",
+   "path": "C:\\Program Files\\Docker\\Docker\\resources\\com.docker.backend.exe",
+   "cmd": "com.docker.backend.exe -addr unix:////./pipe/dockerBackendApiServer",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "dev",
+   "services": []
+  },
+  "6000": {
+   "pid": 6000,
+   "ppid": 1,
+   "name": "Code.exe",
+   "path": "C:\\Users\\dev\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+   "cmd": "\"C:\\Users\\dev\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe\"",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "dev",
+   "services": []
+  },
+  "6010": {
+   "pid": 6010,
+   "ppid": 6000,
+   "name": "Code.exe",
+   "path": "C:\\Users\\dev\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+   "cmd": "\"C:\\Users\\dev\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe\" --type=utility --utility-sub-type=node.mojom.NodeService --inspect-port=0",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "dev",
+   "services": []
+  },
+  "7000": {
+   "pid": 7000,
+   "ppid": 1,
+   "name": "chrome.exe",
+   "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+   "cmd": "\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\"",
+   "started": "2026-11-12T08:30:00Z",
+   "user": "dev",
+   "services": []
+  }
+ },
+ "sockets": [
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "0.0.0.0",
+   "localPort": 135,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 900
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "0.0.0.0",
+   "localPort": 445,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 4
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "192.168.1.24",
+   "localPort": 139,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 4
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "0.0.0.0",
+   "localPort": 49667,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 1200
+  },
+  {
+   "proto": "udp",
+   "state": "Listen",
+   "localAddr": "0.0.0.0",
+   "localPort": 5353,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 7000
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "127.0.0.1",
+   "localPort": 3000,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 3000
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "127.0.0.1",
+   "localPort": 5173,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 3100
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "0.0.0.0",
+   "localPort": 8080,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 3200
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "0.0.0.0",
+   "localPort": 8000,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 3300
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "127.0.0.1",
+   "localPort": 5432,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 4000
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "::1",
+   "localPort": 5432,
+   "remoteAddr": "::",
+   "remotePort": 0,
+   "pid": 4000
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "127.0.0.1",
+   "localPort": 6379,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 4100
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "0.0.0.0",
+   "localPort": 27017,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 4200
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "127.0.0.1",
+   "localPort": 11434,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 4300
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "0.0.0.0",
+   "localPort": 5672,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 5000
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "0.0.0.0",
+   "localPort": 15672,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 5000
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "0.0.0.0",
+   "localPort": 9000,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 5000
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "127.0.0.1",
+   "localPort": 9229,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 6010
+  },
+  {
+   "proto": "tcp",
+   "state": "Listen",
+   "localAddr": "127.0.0.1",
+   "localPort": 57006,
+   "remoteAddr": "0.0.0.0",
+   "remotePort": 0,
+   "pid": 6010
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 52100,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 3000,
+   "pid": 7000
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 3000,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 52100,
+   "pid": 3000
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 52101,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 3000,
+   "pid": 7000
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 3000,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 52101,
+   "pid": 3000
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 52102,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 5173,
+   "pid": 7000
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 5173,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 52102,
+   "pid": 3100
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 52103,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 8080,
+   "pid": 3000
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 8080,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 52103,
+   "pid": 3200
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 52104,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 8080,
+   "pid": 3100
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 8080,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 52104,
+   "pid": 3200
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 52105,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 5432,
+   "pid": 3200
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 5432,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 52105,
+   "pid": 4000
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 52106,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 5432,
+   "pid": 3200
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 5432,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 52106,
+   "pid": 4000
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 52107,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 6379,
+   "pid": 3200
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 6379,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 52107,
+   "pid": 4100
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 52108,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 5672,
+   "pid": 3200
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 5672,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 52108,
+   "pid": 5000
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 52109,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 5432,
+   "pid": 3300
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 5432,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 52109,
+   "pid": 4000
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 52110,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 11434,
+   "pid": 3300
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 11434,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 52110,
+   "pid": 4300
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 52111,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 9229,
+   "pid": 6010
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "127.0.0.1",
+   "localPort": 9229,
+   "remoteAddr": "127.0.0.1",
+   "remotePort": 52111,
+   "pid": 6010
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "192.168.1.24",
+   "localPort": 52112,
+   "remoteAddr": "142.250.187.110",
+   "remotePort": 443,
+   "pid": 7000
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "192.168.1.24",
+   "localPort": 52113,
+   "remoteAddr": "140.82.121.4",
+   "remotePort": 443,
+   "pid": 7000
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "192.168.1.24",
+   "localPort": 52114,
+   "remoteAddr": "13.107.42.18",
+   "remotePort": 443,
+   "pid": 6000
+  },
+  {
+   "proto": "tcp",
+   "state": "Established",
+   "localAddr": "192.168.1.24",
+   "localPort": 52115,
+   "remoteAddr": "104.18.39.21",
+   "remotePort": 443,
+   "pid": 3200
+  }
+ ]
+}

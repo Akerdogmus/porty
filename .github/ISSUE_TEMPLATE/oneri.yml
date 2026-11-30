@@ -1,0 +1,17 @@
+name: Özellik önerisi
+description: Porty'de görmek istediğin bir şeyi öner
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ihtiyac
+    attributes:
+      label: Hangi ihtiyacı karşılıyor?
+      description: Bugün neyi yapamıyorsun ya da zor yapıyorsun?
+    validations:
+      required: true
+  - type: textarea
+    id: oneri
+    attributes:
+      label: Nasıl çalışmasını beklersin?
+    validations:
+      required: false

@@ -1,0 +1,75 @@
+{
+  "name": "porty",
+  "productName": "Porty",
+  "version": "0.2.0",
+  "description": "Port ve ağ analiz uygulaması: hangi port neye hizmet ediyor, kime bağlı, hangisi boş.",
+  "main": "src/main/main.js",
+  "author": "Akerdogmus",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "smoke": "electron . --smoke",
+    "icons": "electron scripts/make-icons.js",
+    "dist:win": "electron-builder --win && node scripts/checksums.js",
+    "dist:linux": "electron-builder --linux && node scripts/checksums.js"
+  },
+  "build": {
+    "appId": "com.porty.app",
+    "productName": "Porty",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "artifactName": "Porty-Setup-${version}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "uninstallDisplayName": "Porty",
+      "shortcutName": "Porty"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Network",
+      "icon": "build/icon.png",
+      "maintainer": "Akerdogmus"
+    }
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "electron": "45.2.2",
+    "electron-builder": "^26.18.0"
+  }
+}

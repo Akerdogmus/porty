@@ -1,0 +1,52 @@
+name: Hata bildirimi
+description: Porty'de beklediğin gibi çalışmayan bir şeyi bildir
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Güvenlik açığı bildirmek için buraya yazma; deponun SECURITY.md dosyasındaki yolu kullan.
+        Ekran görüntüsü ya da komut satırı paylaşırken parola, token, sunucu adı gibi bilgileri sil.
+  - type: textarea
+    id: ne-oldu
+    attributes:
+      label: Ne oldu?
+      description: Ne yaptın, ne bekliyordun, ne gördün?
+    validations:
+      required: true
+  - type: textarea
+    id: adimlar
+    attributes:
+      label: Nasıl tekrarlanır?
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: false
+  - type: input
+    id: surum
+    attributes:
+      label: Porty sürümü
+      description: Pencerenin sağ alt köşesinde yazar (ör. v0.2.0)
+    validations:
+      required: true
+  - type: dropdown
+    id: sistem
+    attributes:
+      label: İşletim sistemi
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+        - Diğer
+    validations:
+      required: true
+  - type: dropdown
+    id: hedef
+    attributes:
+      label: Hangi makine izleniyordu?
+      options:
+        - Bu bilgisayar
+        - Uzak sunucu (SSH)
+    validations:
+      required: false

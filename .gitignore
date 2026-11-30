@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.log
+*.tmp
+.env*
+porty-data.json
+
+# Yerel araç ayarları (kişisel yollar içerir)
+.claude/
+
+# Tanıtım videosu ara çıktıları
+promo/stills/
+promo/shots/report.json
+promo/porty-tanitim.mp4
+promo/porty-tanitim-kucuk.mp4

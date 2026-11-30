@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Porty tanıtım</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* 1920x1080, 29.6 sn. Tüm hareket CSS animasyonu: render.js bunları duraklatıp kare kare ileri sarar. */
+html,body{width:1920px;height:1080px;margin:0;overflow:hidden;background:#0A0D10;color:#E7ECF0;font-family:Inter,system-ui,sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden;background:
+  radial-gradient(1100px 620px at 50% -8%,rgba(183,240,74,.13),transparent 62%),
+  radial-gradient(900px 600px at 105% 110%,rgba(108,182,255,.08),transparent 60%),#0A0D10}
+#stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(1200px 800px at 50% 40%,#000,transparent)}
+.mono{font-family:'JetBrains Mono',monospace}
+.lime{color:#B7F04A}
+
+.scene{position:absolute;inset:0;opacity:0;animation:fin .5s ease-out var(--in) both,fout .4s ease-in var(--out) forwards}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+@keyframes fout{from{opacity:1}to{opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+.up{animation:up .7s cubic-bezier(.2,.8,.2,1) calc(var(--in) + var(--d,0s)) both}
+
+/* Sahne 1: soru */
+#s1{--in:0s;--out:3.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px}
+#s1 h1{margin:0;font-size:92px;font-weight:600;letter-spacing:-.03em;text-align:center;line-height:1.08}
+.qs{display:flex;gap:22px}
+.q{padding:16px 26px;border-radius:999px;border:1px solid #2A333C;background:#12171C;font-size:30px;color:#B4BEC8}
+.q b{font-family:'JetBrains Mono',monospace;font-weight:600;color:#E7ECF0}
+.float{position:absolute;font-family:'JetBrains Mono',monospace;font-weight:600;color:#ffffff12;animation:drift 30s linear both}
+@keyframes drift{from{transform:translateY(40px)}to{transform:translateY(-140px)}}
+
+/* Sahne 2 ve 8: marka */
+.brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.brand img{width:176px;height:176px;border-radius:40px;box-shadow:0 30px 90px rgba(183,240,74,.28);animation:pop .8s cubic-bezier(.2,.8,.2,1) calc(var(--in) + .1s) both}
+.brand h1{margin:0;font-size:128px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.brand p{margin:0;font-size:40px;color:#B4BEC8}
+.os{display:flex;gap:14px;margin-top:14px}
+.os span{padding:10px 22px;border-radius:999px;border:1px solid #2A333C;background:#12171C;font-size:24px;color:#B4BEC8}
+#s2{--in:3.3s;--out:5.5s}
+#s9{--in:26.8s;--out:40s}
+
+/* Uygulama sahneleri */
+.cap{position:absolute;left:0;right:0;top:64px;text-align:center}
+.eyebrow2{font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.16em;color:#B7F04A;font-weight:600}
+.cap h2{margin:14px 0 0;font-size:68px;font-weight:600;letter-spacing:-.025em;line-height:1.08}
+.cap p{margin:14px 0 0;font-size:30px;color:#B4BEC8}
+.win{position:absolute;left:210px;top:330px;width:1500px;height:938px;border-radius:18px;overflow:hidden;border:1px solid #313A44;box-shadow:0 50px 140px rgba(0,0,0,.7),0 0 0 1px #000;animation:winin .9s cubic-bezier(.2,.8,.2,1) calc(var(--in) + .15s) both}
+@keyframes winin{from{opacity:0;transform:translateY(90px) scale(.96)}to{opacity:1;transform:none}}
+.win img{display:block;width:100%;transform-origin:var(--o,50% 30%);animation:var(--mv) var(--len) ease-in-out calc(var(--in) + .9s) both}
+@keyframes panY{from{transform:none}to{transform:translateY(-190px)}}
+@keyframes zoom{from{transform:none}to{transform:scale(var(--z,1.14))}}
+
+#s3{--in:5.6s;--out:9.8s}   #s3 img{--mv:panY;--len:3.2s}
+#s4{--in:9.9s;--out:13.7s}  #s4 img{--mv:zoom;--len:2.8s;--o:40% 34%;--z:1.2}
+#s5{--in:13.8s;--out:17.3s} #s5 img{--mv:zoom;--len:2.6s;--o:62% 38%;--z:1.2}
+#s6{--in:17.4s;--out:20.6s} #s6 img{--mv:zoom;--len:2.4s;--o:50% 26%;--z:1.3}
+#s7{--in:20.7s;--out:23.6s} #s7 img{--mv:zoom;--len:2.2s;--o:50% 30%;--z:1.07}
+
+/* Sahne 7: asistan (uygulamanın kendi stilleriyle kurulmuş sohbet) */
+#s8{--in:23.7s;--out:26.7s}
+.chat{position:absolute;left:200px;top:206px;width:800px;height:500px;border-radius:18px;border:1px solid #313A44;background:#12171C;box-shadow:0 50px 140px rgba(0,0,0,.7);display:flex;flex-direction:column;animation:winin .9s cubic-bezier(.2,.8,.2,1) calc(var(--in) + .15s) both;font-size:13px;zoom:1.6}
+.chat .ai-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #1F272E}
+.chat .ai-head b{font-size:14px}
+.chat .ai-head span{font-size:12px;color:#8A95A0}
+.chat .body{padding:16px;display:flex;flex-direction:column;gap:12px}
+.chat .msg{max-width:92%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.55}
+.chat .msg.user{align-self:flex-end;background:#B7F04A;color:#0F1317;font-weight:500}
+.chat .msg.bot{align-self:flex-start;background:#171D23;border:1px solid #1F272E}
+.chat .msg p{margin:0 0 6px}
+.chat code{font-family:'JetBrains Mono',monospace;font-size:12px;background:#0F1419;border:1px solid #1F272E;border-radius:5px;padding:1px 5px}
+.chat pre{margin:6px 0 0;padding:10px;background:#0A0D10;border:1px solid #1F272E;border-radius:8px;font:12px/1.5 'JetBrains Mono',monospace;color:#B4BEC8}
+.ln{animation:up .45s ease-out calc(var(--in) + var(--d)) both}
+.local{position:absolute;left:0;right:0;bottom:44px;text-align:center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene" id="s1">
+    <span class="float" style="left:120px;top:140px;font-size:54px">:3000</span>
+    <span class="float" style="left:1540px;top:210px;font-size:70px">:8080</span>
+    <span class="float" style="left:300px;top:820px;font-size:64px">:5432</span>
+    <span class="float" style="left:1380px;top:860px;font-size:48px">:6379</span>
+    <span class="float" style="left:900px;top:90px;font-size:40px">:27017</span>
+    <span class="float" style="left:1700px;top:600px;font-size:44px">:5173</span>
+    <span class="float" style="left:60px;top:520px;font-size:44px">:11434</span>
+    <h1 class="up">Hangi port<br><span class="lime">neye hizmet ediyor?</span></h1>
+    <div class="qs">
+      <span class="q up" style="--d:.9s"><b>:3000</b> kimde?</span>
+      <span class="q up" style="--d:1.3s"><b>:8080</b> neye bağlı?</span>
+      <span class="q up" style="--d:1.7s"><b>:5432</b> ağa açık mı?</span>
+    </div>
+  </section>
+
+  <section class="scene brand" id="s2">
+    <img src="../build/icon.png" alt="">
+    <h1 class="up" style="--d:.35s">Porty</h1>
+    <p class="up" style="--d:.6s">Bütün portların, tek ekranda.</p>
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="cap"><div class="eyebrow2 up">PORTLAR</div><h2 class="up" style="--d:.1s">Her port, tek bakışta</h2><p class="up" style="--d:.25s">Kendi verdiğin adlarla. Ön yüz mü, API mi, Docker mı: hepsi satırında.</p></div>
+    <div class="win"><img src="shots/ports.png" alt=""></div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="cap"><div class="eyebrow2 up">AYRINTI</div><h2 class="up" style="--d:.1s">Ne çalışıyor? Sade bir dille.</h2><p class="up" style="--d:.25s">Komut satırı yerine anlaşılır bir özet. Etiketle, belgesini aç, gereksizse kapat.</p></div>
+    <div class="win"><img src="shots/detail.png" alt=""></div>
+  </section>
+
+  <section class="scene" id="s5">
+    <div class="cap"><div class="eyebrow2 up">BAĞLANTILAR</div><h2 class="up" style="--d:.1s">Kim kime bağlı?</h2><p class="up" style="--d:.25s">Servislerin arasındaki trafik, canlı bir harita üzerinde.</p></div>
+    <div class="win"><img src="shots/connections.png" alt=""></div>
+  </section>
+
+  <section class="scene" id="s6">
+    <div class="cap"><div class="eyebrow2 up">UZAK SUNUCU</div><h2 class="up" style="--d:.1s">Sunucun da aynı ekranda</h2><p class="up" style="--d:.25s">SSH ile bağlanır. Parola saklamaz, sunucuya hiçbir şey kurmaz.</p></div>
+    <div class="win"><img src="shots/hosts.png" alt=""></div>
+  </section>
+
+  <section class="scene" id="s7">
+    <div class="cap"><div class="eyebrow2 up">BOŞ PORT BULUCU</div><h2 class="up" style="--d:.1s">Yeni projen için boş port</h2><p class="up" style="--d:.25s">Çakışmayan, gerçekten bağlanılabilen portları önerir.</p></div>
+    <div class="win"><img src="shots/free.png" alt=""></div>
+  </section>
+
+  <section class="scene" id="s8">
+    <div class="cap"><div class="eyebrow2 up">ASİSTAN</div><h2 class="up" style="--d:.1s">Yerel yapay zekâ asistanı</h2><p class="up" style="--d:.25s">Portlarını ve komutları sor. Model bilgisayarında çalışır, verin dışarı çıkmaz.</p></div>
+    <div class="chat">
+      <div class="ai-head"><b>Asistan</b><span>Portlar ve ağ komutları</span></div>
+      <div class="body">
+        <div class="msg user ln" style="--d:.5s">8080 portunu kim kullanıyor, kapatmam güvenli mi?</div>
+        <div class="msg bot">
+          <p class="ln" style="--d:.9s"><b>8080</b> portunu <b>Mağaza API</b> kullanıyor: <code>node.exe</code>, PID 3200, <code>shop-api</code> klasöründeki <code>server.js</code>.</p>
+          <p class="ln" style="--d:1.2s">Şu an 2 bağlantı var. Kapatırsan ön yüz sunucuların API'ye ulaşamaz.</p>
+          <p class="ln" style="--d:1.5s">Kendin kontrol etmek için:</p>
+          <pre class="ln" style="--d:1.8s">netstat -ano | findstr :8080</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene brand" id="s9">
+    <img src="../build/icon.png" alt="">
+    <h1 class="up" style="--d:.35s">Porty</h1>
+    <p class="up" style="--d:.6s">Portlarına hâkim ol.</p>
+    <div class="os up" style="--d:.9s"><span>Windows</span><span>Linux</span><span>Açık kaynak · MIT</span></div>
+  </section>
+
+</div>
+<script>
+// Kare kare işleme: tüm animasyonları duraklat, istenen ana sar.
+let anims = [];
+window.prep = async () => {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+  anims = document.getAnimations();
+  anims.forEach((a) => a.pause());
+  return anims.length;
+};
+window.seek = (ms) => new Promise((res) => {
+  anims.forEach((a) => { a.currentTime = ms; });
+  requestAnimationFrame(() => requestAnimationFrame(() => res(true)));
+});
+</script>
+</body>
+</html>

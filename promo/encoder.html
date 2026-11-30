@@ -1,0 +1,73 @@
+<!doctype html>
+<meta charset="utf-8">
+<script src="music.js"></script>
+<script>
+// Kareleri H.264'e, müziği AAC'ye kodlayıp MP4'e yazar (WebCodecs + mp4-muxer). Yalnızca render.js tarafından açılır.
+const { ipcRenderer } = require('electron');
+const fs = require('node:fs');
+const { Muxer, ArrayBufferTarget } = require('mp4-muxer');
+const SR = 48000;
+let muxer, encoder, cfg, err = null, audioCodec = null;
+
+async function pick(list, test) { for (const c of list) { try { if ((await test(c)).supported) return c; } catch { /* sıradaki */ } } return null; }
+
+ipcRenderer.on('init', async (_e, c) => {
+  cfg = c;
+  const codec = await pick(['avc1.640028', 'avc1.4d0028', 'avc1.42e028'], (cand) => VideoEncoder.isConfigSupported({ codec: cand, width: c.width, height: c.height, bitrate: c.bitrate, framerate: c.fps }));
+  if (!codec) return ipcRenderer.send('ack', { error: 'H.264 kodlayıcı yok' });
+  audioCodec = c.music ? await pick(['mp4a.40.2', 'opus'], (cand) => AudioEncoder.isConfigSupported({ codec: cand, sampleRate: SR, numberOfChannels: 2, bitrate: c.audioBitrate || 192000 })) : null;
+  if (c.music && !audioCodec) return ipcRenderer.send('ack', { error: 'Ses kodlayıcı yok' });
+  muxer = new Muxer({
+    target: new ArrayBufferTarget(),
+    video: { codec: 'avc', width: c.width, height: c.height, frameRate: c.fps },
+    audio: audioCodec ? { codec: audioCodec === 'opus' ? 'opus' : 'aac', numberOfChannels: 2, sampleRate: SR } : undefined,
+    fastStart: 'in-memory'
+  });
+  encoder = new VideoEncoder({ output: (chunk, meta) => muxer.addVideoChunk(chunk, meta), error: (e) => { err = String(e); } });
+  encoder.configure({ codec, width: c.width, height: c.height, bitrate: c.bitrate, framerate: c.fps, latencyMode: 'quality' });
+  ipcRenderer.send('ack', { codec, audioCodec });
+});
+
+ipcRenderer.on('frame', async (_e, { i, buf }) => {
+  const us = Math.round((i * 1e6) / cfg.fps);
+  const frame = new VideoFrame(buf, { format: 'BGRA', codedWidth: cfg.width, codedHeight: cfg.height, timestamp: us, duration: Math.round(1e6 / cfg.fps) });
+  encoder.encode(frame, { keyFrame: i % (cfg.fps * 2) === 0 });
+  frame.close();
+  while (encoder.encodeQueueSize > 4) await new Promise((r) => setTimeout(r, 5));
+  ipcRenderer.send('ack', { error: err });
+});
+
+async function encodeMusic() {
+  const buf = await window.renderMusic(cfg.seconds);
+  const L = buf.getChannelData(0), R = buf.getChannelData(1);
+  let peak = 0, sum = 0;
+  for (let i = 0; i < L.length; i++) { const a = Math.abs(L[i]); if (a > peak) peak = a; sum += L[i] * L[i]; }
+  // Tepe noktasını -1 dB'ye çek: kırpılma (cızırtı) olmasın
+  const k = peak > 0 ? 0.89 / peak : 1;
+  for (let i = 0; i < L.length; i++) { L[i] *= k; R[i] = Math.max(-0.98, Math.min(0.98, R[i] * k)); }
+  peak *= k; sum *= k * k;
+  const ae = new AudioEncoder({ output: (chunk, meta) => muxer.addAudioChunk(chunk, meta), error: (e) => { err = String(e); } });
+  ae.configure({ codec: audioCodec, sampleRate: SR, numberOfChannels: 2, bitrate: cfg.audioBitrate || 192000 });
+  const N = 4800;
+  for (let off = 0; off < L.length; off += N) {
+    const n = Math.min(N, L.length - off);
+    const data = new Float32Array(n * 2);
+    data.set(L.subarray(off, off + n), 0);
+    data.set(R.subarray(off, off + n), n);
+    const ad = new AudioData({ format: 'f32-planar', sampleRate: SR, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round((off / SR) * 1e6), data });
+    ae.encode(ad); ad.close();
+  }
+  await ae.flush(); ae.close();
+  return { peak: Math.round(peak * 100) / 100, rms: Math.round(Math.sqrt(sum / L.length) * 1000) / 1000 };
+}
+
+ipcRenderer.on('finish', async (_e, out) => {
+  try {
+    await encoder.flush();
+    const audio = audioCodec ? await encodeMusic() : null;
+    muxer.finalize();
+    fs.writeFileSync(out, Buffer.from(muxer.target.buffer));
+    ipcRenderer.send('ack', { error: err, bytes: muxer.target.buffer.byteLength, audio });
+  } catch (e) { ipcRenderer.send('ack', { error: String(e && e.stack || e) }); }
+});
+</script>
