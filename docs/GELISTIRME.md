@@ -18,6 +18,14 @@ npm run dist:win     # dist/Porty-Setup-x.y.z.exe  (NSIS: installer + uninstalle
 npm run dist:linux   # dist/*.AppImage ve *.deb   (Linux makinede çalıştır)
 ```
 
+## Yeni sürüm çıkarırken
+
+1. `npm version x.y.z --no-git-tag-version`
+2. `CHANGELOG.md` dosyasına sürüm bölümünü ekle.
+3. `README.md` içindeki sürüm rozetini güncelle.
+4. Arayüz değiştiyse ekran görüntülerini yenile (`promo/` altındaki örnek veriyle, bkz. aşağıdaki smoke komutu) ve `docs/screenshots/` içine kopyala.
+5. `npm test`, ardından isteğe bağlı olarak `npm run dist:win`.
+
 ## Yapı
 
 | Klasör | Görev |
@@ -26,7 +34,16 @@ npm run dist:linux   # dist/*.AppImage ve *.deb   (Linux makinede çalıştır)
 | `src/main/analyze.js` | Ham soketleri port satırlarına, bağlantılara ve servis haritasına çevirir |
 | `src/main/describe.js` | "Bu port neye hizmet ediyor?" tahmini |
 | `src/main/tracker.js` | Boşta kalma süresi ve bağlantı geçmişi |
-| `src/main/actions.js` | Süreç sonlandırma (PID doğrulamalı), port yoklama, güvenli URL açma |
+| `src/main/actions.js` | Süreç sonlandırma (PID doğrulamalı, tek seferlik yönetici izni), port yoklama, güvenli URL açma |
+| `src/main/cmdparse.js` | Komut satırını sade özete çevirir, gizli değerleri maskeler |
+| `src/main/group.js` | Portları gruplara ayırır (VS Code, geliştirme, veritabanı, Docker, sistem...) |
+| `src/main/webprobe.js` | Ön yüz / API ayrımı için yerel `GET /` yoklaması |
+| `src/main/docker.js` | `docker ps` çıktısından konteyner ayrıntısı |
+| `src/main/remote.js` | SSH ile uzak Linux sunucu taraması |
+| `src/main/changes.js` | Taramalar arası port değişiklikleri ve bildirim |
+| `src/main/exporter.js` | CSV / Markdown dışa aktarma |
+| `src/main/assistant.js`, `localllm.js` | Port asistanı: konu koruması, yerel model (Ollama) ve isteğe bağlı Anthropic API |
+| `src/main/store.js` | Ayarlar, etiketler, sunucular (doğrulanarak yüklenen JSON) |
 | `src/renderer/` | Arayüz (düz HTML/CSS/JS, çevrimdışı yazı tipleri) |
 
 ## Notlar
@@ -84,9 +101,9 @@ Kenar çubuğundaki **Makine değiştir** ile bir Linux sunucu eklenip izlenebil
 - Kurulu sürümde geliştirme anahtarları (`--smoke`, `PORTY_DEMO`) çalışmaz; Electron fuses ile `ELECTRON_RUN_AS_NODE`, `NODE_OPTIONS` ve `--inspect` kapalıdır, asar bütünlüğü doğrulanır.
 - Uzak tarama: SSH adresi biçimi doğrulanır ve `--` sonrasında verilir (ssh seçeneği olarak yorumlanamaz); bağlantıda port yönlendirme, agent yönlendirme ve yerel komut kapalıdır. Sunucudan gelen çıktı yalnızca metin olarak ayrıştırılır.
 - Dışa aktarılan CSV'de `=`, `+`, `-`, `@` ile başlayan hücreler formül sayılmasın diye kaçışlanır.
-- **Bilinen sınırlar:** Installer henüz imzasızdır, Windows SmartScreen uyarı gösterir. `npm run dist:win` her derlemede `dist/SHA256SUMS.txt` üretir; yayınlarda bu özeti paylaşın. Porty'yi elle "Yönetici olarak çalıştır" ile ya da Linux'ta root olarak başlatmak önerilmez (Linux'ta Chromium korumalı alanını kapatmayı gerektirir); bu modda yerel asistan kapalıdır.
+- **Bilinen sınırlar:** Hazır kurulum dosyası dağıtılmaz. `npm run dist:win` ile üretilen kurulum dosyası imzasızdır, Windows SmartScreen uyarı gösterir; aynı komut dosyanın SHA-256 özetini `dist/SHA256SUMS.txt` içine yazar. Porty'yi elle "Yönetici olarak çalıştır" ile ya da Linux'ta root olarak başlatmak önerilmez (Linux'ta Chromium korumalı alanını kapatmayı gerektirir); bu modda yerel asistan kapalıdır.
 
-İndirilen dosyayı doğrulamak için (Windows):
+Üretilen dosyanın özetini görmek için (Windows):
 
 ```
 certutil -hashfile "Porty-Setup-x.y.z.exe" SHA256
