@@ -4,6 +4,12 @@ Bu dosya Porty'nin sürümler arasındaki değişikliklerini listeler. Sürüm n
 
 ## 0.2.1 - 2026-12-10
 
+GitHub Releases'te yayınlanan ilk sürüm.
+
+### Değişti
+
+- Windows kurulum dosyası ve SHA-256 özeti artık GitHub Releases sayfasında yayınlanıyor.
+
 ### Güvenlik
 
 - Porty'nin başlattığı araçlara (PowerShell, ssh, docker, Ollama) adı gizli bilgiye benzeyen ortam değişkenleri (API anahtarı, token, parola) artık aktarılmıyor.

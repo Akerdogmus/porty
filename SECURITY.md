@@ -22,7 +22,7 @@ Porty yerelde çalışan bir masaüstü uygulamasıdır. Özellikle şu alanlard
 
 ## Bilinen sınırlar
 
-- Hazır kurulum dosyası dağıtılmaz. `npm run dist:win` ile üretilen kurulum dosyası imzasızdır; aynı komut dosyanın SHA-256 özetini `dist/SHA256SUMS.txt` içine yazar.
+- Kurulum dosyası imzasızdır. İndirdiğin dosyayı yayın sayfasındaki `SHA256SUMS.txt` ile doğrula; yalnızca bu deponun Releases sayfasından indir.
 - Komut satırı maskelemesi elden gelen en iyi çabadır; kusursuz değildir.
 - Porty'yi elle yönetici (ya da root) olarak çalıştırmak önerilmez.
 

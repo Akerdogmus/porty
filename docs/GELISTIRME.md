@@ -24,7 +24,8 @@ npm run dist:linux   # dist/*.AppImage ve *.deb   (Linux makinede çalıştır)
 2. `CHANGELOG.md` dosyasına sürüm bölümünü ekle.
 3. `README.md` içindeki sürüm rozetini güncelle.
 4. Arayüz değiştiyse ekran görüntülerini yenile (`promo/` altındaki örnek veriyle, bkz. aşağıdaki smoke komutu) ve `docs/screenshots/` içine kopyala.
-5. `npm test`, ardından isteğe bağlı olarak `npm run dist:win`.
+5. `npm test` ve `npm run check:secrets`, ardından `npm run dist:win`.
+6. Değişiklikleri gönder, sonra yayını oluştur: `gh release create vX.Y.Z dist/Porty-Setup-X.Y.Z.exe dist/SHA256SUMS.txt --title "Porty X.Y.Z" --notes-file <notlar>`. Yayına yalnızca o commit'ten üretilmiş kurulum dosyası eklenir.
 
 ## Yapı
 
@@ -101,7 +102,7 @@ Kenar çubuğundaki **Makine değiştir** ile bir Linux sunucu eklenip izlenebil
 - Kurulu sürümde geliştirme anahtarları (`--smoke`, `PORTY_DEMO`) çalışmaz; Electron fuses ile `ELECTRON_RUN_AS_NODE`, `NODE_OPTIONS` ve `--inspect` kapalıdır, asar bütünlüğü doğrulanır.
 - Uzak tarama: SSH adresi biçimi doğrulanır ve `--` sonrasında verilir (ssh seçeneği olarak yorumlanamaz); bağlantıda port yönlendirme, agent yönlendirme ve yerel komut kapalıdır. Sunucudan gelen çıktı yalnızca metin olarak ayrıştırılır.
 - Dışa aktarılan CSV'de `=`, `+`, `-`, `@` ile başlayan hücreler formül sayılmasın diye kaçışlanır.
-- **Bilinen sınırlar:** Hazır kurulum dosyası dağıtılmaz. `npm run dist:win` ile üretilen kurulum dosyası imzasızdır, Windows SmartScreen uyarı gösterir; aynı komut dosyanın SHA-256 özetini `dist/SHA256SUMS.txt` içine yazar. Porty'yi elle "Yönetici olarak çalıştır" ile ya da Linux'ta root olarak başlatmak önerilmez (Linux'ta Chromium korumalı alanını kapatmayı gerektirir); bu modda yerel asistan kapalıdır.
+- **Bilinen sınırlar:** Kurulum dosyası imzasızdır, Windows SmartScreen uyarı gösterir. `npm run dist:win` dosyanın SHA-256 özetini `dist/SHA256SUMS.txt` içine yazar; ikisi birlikte GitHub Releases'te yayınlanır. Porty'yi elle "Yönetici olarak çalıştır" ile ya da Linux'ta root olarak başlatmak önerilmez (Linux'ta Chromium korumalı alanını kapatmayı gerektirir); bu modda yerel asistan kapalıdır.
 
 Üretilen dosyanın özetini görmek için (Windows):
 

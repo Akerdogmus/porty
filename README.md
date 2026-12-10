@@ -14,7 +14,7 @@ Bilgisayarındaki ve sunucularındaki açık portları tek ekranda gösteren mas
 [![Lisans](https://img.shields.io/badge/lisans-MIT-B39DFF)](LICENSE)
 [![Claude Code ile geliştirildi](https://img.shields.io/badge/Claude%20Code-ile%20geli%C5%9Ftirildi-FFB347)](#emeği-geçenler-ve-uyarı)
 
-[Neler yapar](#neler-yapar) · [Ekran görüntüleri](#ekran-görüntüleri) · [Kurulum](#kurulum) · [Kullanım](#kullanım) · [Veri ve gizlilik](#veri-ve-gizlilik) · [Sürüm notları](CHANGELOG.md)
+[**İndir**](https://github.com/Akerdogmus/porty/releases/latest) · [Neler yapar](#neler-yapar) · [Ekran görüntüleri](#ekran-görüntüleri) · [Kurulum](#kurulum) · [Kullanım](#kullanım) · [Veri ve gizlilik](#veri-ve-gizlilik) · [Sürüm notları](CHANGELOG.md)
 
 </div>
 
@@ -61,37 +61,36 @@ Ekran görüntülerindeki veriler örnektir.
 
 ## Kurulum
 
-**Gerekenler:** Windows, [Node.js](https://nodejs.org/) 22 ya da üstü ve [Git](https://git-scm.com/). Asistan için isteğe bağlı olarak [Ollama](https://ollama.com/download).
+### Windows: kurulum dosyasıyla
 
-Depoyu indir ve bağımlılıkları kur:
+1. [Releases](https://github.com/Akerdogmus/porty/releases/latest) sayfasından `Porty-Setup-x.y.z.exe` dosyasını indir.
+2. Dosyayı çalıştır. Kurulum dosyası imzasız olduğu için Windows SmartScreen uyarı gösterir: **Ek bilgi → Yine de çalıştır**.
+3. Kurulum yönetici izni istemez; kaldırıcı da birlikte kurulur. Yeni sürümü eskisinin üzerine kurabilirsin, ayarların korunur.
+
+İndirdiğin dosyanın değiştirilmediğini, aynı sayfadaki `SHA256SUMS.txt` ile karşılaştırarak doğrulayabilirsin:
+
+```
+certutil -hashfile Porty-Setup-x.y.z.exe SHA256
+```
+
+Asistanı kullanmak istersen ayrıca [Ollama](https://ollama.com/download) kurulu olmalıdır; Porty'nin geri kalanı onsuz çalışır.
+
+### Kaynak koddan çalıştırmak
+
+**Gerekenler:** [Node.js](https://nodejs.org/) 22 ya da üstü ve [Git](https://git-scm.com/).
 
 ```bash
 git clone https://github.com/Akerdogmus/porty.git
 cd porty
 npm install
-```
-
-Uygulamayı çalıştır:
-
-```bash
 npm start
 ```
 
-Güncellemek için depo klasöründe `git pull` ve ardından `npm install` yeterlidir.
-
-### Kurulum dosyası üretmek (isteğe bağlı)
-
-Porty'yi Başlat menüsüne kurmak istersen kurulum dosyasını kendin üretebilirsin:
-
-```bash
-npm run dist:win
-```
-
-Komut `dist` klasöründe `Porty-Setup-x.y.z.exe` dosyasını ve kaldırıcısını oluşturur. Dosya imzasız olduğu için Windows SmartScreen uyarı gösterir: **Ek bilgi → Yine de çalıştır**. Kurulum yönetici izni istemez.
+Güncellemek için depo klasöründe `git pull` ve ardından `npm install` yeterlidir. Kurulum dosyasını kendin üretmek istersen `npm run dist:win` komutu `dist` klasöründe dosyayı ve SHA-256 özetini oluşturur.
 
 ### Linux
 
-Linux desteği deneyseldir: tarama kodu test edilmiştir, ancak uygulama henüz gerçek bir Linux masaüstünde denenmemiştir. Aynı komutlarla çalışır; sistemde `ss` (iproute2) kurulu olmalıdır.
+Linux desteği deneyseldir: tarama kodu test edilmiştir, ancak uygulama henüz gerçek bir Linux masaüstünde denenmemiştir ve hazır paket yayınlanmaz. Kaynak koddan aynı komutlarla çalışır; sistemde `ss` (iproute2) kurulu olmalıdır.
 
 ## Kullanım
 
@@ -122,7 +121,7 @@ Linux desteği deneyseldir: tarama kodu test edilmiştir, ancak uygulama henüz 
 
 ## Bilinen sınırlar
 
-- Hazır kurulum dosyası dağıtılmaz; uygulama kaynak koddan çalıştırılır. Kendi ürettiğin kurulum dosyası imzasızdır, Windows SmartScreen uyarı gösterir.
+- Kurulum dosyası imzasızdır; Windows SmartScreen uyarı gösterir. İndirdiğin dosyayı `SHA256SUMS.txt` ile doğrula.
 - Port başına trafik (bayt/saniye) ölçülmez; bağlantı sayısı izlenir. "Boşta", Porty açıkken belirlenen süre boyunca
   hiç bağlantı almamış servis demektir.
 - Başka kullanıcılara ya da sisteme ait süreçlerin komut satırı ve yolu görünmeyebilir.
