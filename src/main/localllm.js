@@ -9,7 +9,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const net = require('node:net');
-const { sys32, safeCwd } = require('./actions');
+const { sys32, safeCwd, safeEnv } = require('./actions');
 
 const HOST = '127.0.0.1';
 let port = 0; // sunucu başlatılırken seçilir
@@ -48,7 +48,7 @@ function whichOllama() {
   return new Promise((resolve) => {
     // where.exe mutlak yolla ve System32'den çalıştırılır; böylece çalışma klasöründeki sahte ollama.exe bulunmaz.
     const cmd = process.platform === 'win32' ? sys32('where.exe') : 'which';
-    execFile(cmd, ['ollama'], { windowsHide: true, timeout: 4000, cwd: safeCwd() }, (err, out) => {
+    execFile(cmd, ['ollama'], { windowsHide: true, timeout: 4000, cwd: safeCwd(), env: safeEnv() }, (err, out) => {
       if (err) return resolve(null);
       const found = String(out).split(/\r?\n/).map((s) => s.trim()).find(Boolean) || null;
       resolve(found && path.isAbsolute(found) ? found : null);
@@ -107,7 +107,8 @@ async function ensureServer() {
     stopServer();
     port = await freePort();
     child = spawn(exe, ['serve'], {
-      env: { ...process.env, OLLAMA_HOST: `${HOST}:${port}`, OLLAMA_KEEP_ALIVE: '5m' },
+      // Ollama'ya kullanıcının ortamındaki API anahtarları / parolalar aktarılmaz
+      env: safeEnv({ OLLAMA_HOST: `${HOST}:${port}`, OLLAMA_KEEP_ALIVE: '5m' }),
       cwd: path.dirname(exe),
       windowsHide: true,
       stdio: 'ignore'
@@ -129,7 +130,7 @@ function stopServer() {
     const pid = child.pid;
     try {
       // Ollama model çalıştırıcısını alt süreç olarak başlatır; ağacın tamamını kapat ki GPU belleği boşalsın.
-      if (process.platform === 'win32' && pid) require('node:child_process').spawnSync(sys32('taskkill.exe'), ['/PID', String(pid), '/T', '/F'], { windowsHide: true, timeout: 5000, cwd: safeCwd() });
+      if (process.platform === 'win32' && pid) require('node:child_process').spawnSync(sys32('taskkill.exe'), ['/PID', String(pid), '/T', '/F'], { windowsHide: true, timeout: 5000, cwd: safeCwd(), env: safeEnv() });
       else child.kill();
     } catch { /* zaten kapanmış */ }
     child = null;

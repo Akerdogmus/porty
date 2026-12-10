@@ -3,6 +3,7 @@
 // çıktısını platformdan bağımsız "ham tarama" biçimine çevirir.
 
 const { execFile } = require('node:child_process');
+const { safeEnv } = require('../actions');
 const path = require('node:path');
 
 const PS_SCRIPT = `
@@ -85,9 +86,10 @@ function scanWindows() {
     execFile(
       powershellPath(),
       ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', ENCODED],
-      { maxBuffer: 256 * 1024 * 1024, windowsHide: true, timeout: 45000, encoding: 'utf8' },
+      { maxBuffer: 256 * 1024 * 1024, windowsHide: true, timeout: 45000, encoding: 'utf8', env: safeEnv() },
       (err, stdout) => {
-        if (err) return reject(err);
+        // Ham hata metni tüm komut satırını içerir; arayüze ve loglara sade bir ileti gider.
+        if (err) return reject(new Error(err.killed ? 'Windows taraması zaman aşımına uğradı.' : 'Windows taraması çalıştırılamadı (PowerShell hata verdi).'));
         try {
           resolve(normalize(JSON.parse(stdout.replace(/^\uFEFF/, ''))));
         } catch (e) {

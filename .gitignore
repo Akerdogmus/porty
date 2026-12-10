@@ -2,7 +2,18 @@ node_modules/
 dist/
 *.log
 *.tmp
-.env*
+# Gizli bilgi taşıyabilecek dosyalar asla depoya girmez
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+id_rsa*
+id_ed25519*
+.npmrc
 porty-data.json
 
 # Yerel araç ayarları (kişisel yollar içerir)

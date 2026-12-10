@@ -5,7 +5,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFile } = require('node:child_process');
-const { sys32, safeCwd } = require('./actions');
+const { sys32, safeCwd, safeEnv } = require('./actions');
 
 const TTL_MS = 20000;
 let cache = { at: 0, map: null };
@@ -25,7 +25,7 @@ function findDocker() {
       if (hit) return resolve(hit);
       // PATH araması System32'den, mutlak yollu where.exe ile yapılır (çalışma klasöründeki sahte docker.exe bulunmasın)
       const cmd = process.platform === 'win32' ? sys32('where.exe') : '/usr/bin/which';
-      execFile(cmd, ['docker'], { windowsHide: true, timeout: 4000, cwd: safeCwd() }, (err, out) => {
+      execFile(cmd, ['docker'], { windowsHide: true, timeout: 4000, cwd: safeCwd(), env: safeEnv() }, (err, out) => {
         const found = err ? null : String(out).split(/\r?\n/).map((s) => s.trim()).find(Boolean);
         resolve(found && path.isAbsolute(found) ? found : null);
       });
@@ -86,7 +86,7 @@ function list(now = Date.now()) {
   if (cache.map && now - cache.at < TTL_MS) return Promise.resolve(cache.map);
   return findDocker().then((exe) => new Promise((resolve) => {
     if (!exe) { cache = { at: now, map: new Map() }; return resolve(cache.map); }
-    execFile(exe, ['ps', '--no-trunc', '--format', '{{json .}}'], { windowsHide: true, timeout: 5000, cwd: safeCwd(), maxBuffer: 8 * 1024 * 1024, encoding: 'utf8' }, (err, out) => {
+    execFile(exe, ['ps', '--no-trunc', '--format', '{{json .}}'], { windowsHide: true, timeout: 5000, cwd: safeCwd(), env: safeEnv(), maxBuffer: 8 * 1024 * 1024, encoding: 'utf8' }, (err, out) => {
       cache = { at: Date.now(), map: err ? new Map() : parsePs(out) };
       resolve(cache.map);
     });

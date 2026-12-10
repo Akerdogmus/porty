@@ -9,7 +9,7 @@ const { scan } = require('./scanner');
 const { analyze, buildGraph, isProtected } = require('./analyze');
 const { Tracker } = require('./tracker');
 const { Store } = require('./store');
-const { killProcess, probePorts, safeLocalUrl, selfPids } = require('./actions');
+const { killProcess, probePorts, safeLocalUrl, selfPids, redact } = require('./actions');
 const assistant = require('./assistant');
 const localllm = require('./localllm');
 const { WebProber } = require('./webprobe');
@@ -129,8 +129,8 @@ async function runScan() {
         }).catch(() => {});
       }
     } catch (e) {
-      console.error('[porty] tarama hatası:', e.message);
-      latest = { ...(latest || { meta: null, ports: [], connections: [], graph: { nodes: [], edges: [], layers: 0 }, settings: store.getSettings() }), error: e.message, live, target: targetInfo(), changes: feed };
+      console.error('[porty] tarama hatası:', redact(e.message));
+      latest = { ...(latest || { meta: null, ports: [], connections: [], graph: { nodes: [], edges: [], layers: 0 }, settings: store.getSettings() }), error: redact(e.message), live, target: targetInfo(), changes: feed };
     } finally {
       scanning = null;
     }

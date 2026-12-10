@@ -2,6 +2,15 @@
 
 Bu dosya Porty'nin sürümler arasındaki değişikliklerini listeler. Sürüm numaraları [Semantic Versioning](https://semver.org/lang/tr/) kurallarını izler.
 
+## Yayınlanmamış
+
+### Güvenlik
+
+- Porty'nin başlattığı araçlara (PowerShell, ssh, docker, Ollama) adı gizli bilgiye benzeyen ortam değişkenleri (API anahtarı, token, parola) artık aktarılmıyor.
+- Sağlayıcıdan ve taramadan gelen hata iletileri arayüze ve loglara gitmeden önce anahtar görünümlü parçalardan arındırılıyor; Windows tarama hatasında ham komut satırı gösterilmiyor.
+- Depoya gizli bilgi girmesini engelleyen denetim eklendi (`npm run check:secrets`, CI'da her gönderimde çalışır).
+- `.gitignore` ve paket içeriği kuralları `.env`, anahtar ve sertifika dosyalarını açıkça dışarıda bırakıyor.
+
 ## 0.2.0 - 2026-11-30
 
 ### Eklendi

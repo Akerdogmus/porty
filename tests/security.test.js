@@ -117,3 +117,47 @@ test('tarayıcıda yalnızca yerel adresler açılır', () => {
   assert.equal(safeLocalUrl('http://localhost:8000@evil.com/'), null);
   assert.equal(safeLocalUrl('javascript:alert(1)'), null);
 });
+
+test('alt süreçlere gizli görünen ortam değişkenleri aktarılmaz', () => {
+  const { safeEnv } = require('../src/main/actions');
+  const src = {
+    Path: 'p', HOME: 'h', USERPROFILE: 'u', SystemRoot: 'w', OLLAMA_MODELS: 'm', CUDA_VISIBLE_DEVICES: '0', SESSIONNAME: 'Console', KEYBOARD: 'tr', PWD: '/x', SSH_AUTH_SOCK: '/tmp/agent',
+    ANTHROPIC_API_KEY: 'gizli', OPENAI_API_KEY: 'gizli', GITHUB_TOKEN: 'gizli', GH_TOKEN: 'gizli', NPM_TOKEN: 'gizli', DB_PASSWORD: 'gizli', PGPASSWORD: 'gizli',
+    AWS_SECRET_ACCESS_KEY: 'gizli', AWS_ACCESS_KEY_ID: 'gizli', MY_AUTH: 'gizli', PRIVATE_KEY_PATH: 'gizli', DATABASE_DSN: 'gizli', SESSION_SECRET: 'gizli', APIKEY: 'gizli', AZURE_CLIENT_SECRET: 'gizli'
+  };
+  const out = safeEnv({ OLLAMA_HOST: '127.0.0.1:1' }, src);
+  assert.deepEqual(Object.keys(out).sort(), ['CUDA_VISIBLE_DEVICES', 'HOME', 'KEYBOARD', 'OLLAMA_HOST', 'OLLAMA_MODELS', 'PWD', 'Path', 'SESSIONNAME', 'SSH_AUTH_SOCK', 'SystemRoot', 'USERPROFILE'].sort());
+  assert.ok(!Object.values(out).includes('gizli'));
+});
+
+test('hata metinlerinde anahtar ve token görünümlü parçalar gizlenir', () => {
+  const { redact } = require('../src/main/actions');
+  const fake = 'sk-ant-' + 'api03-' + 'A'.repeat(24);
+  const out = redact(`invalid x-api-key ${fake}; Authorization: Bearer abc.def.ghi-123456; token ghp_${'b'.repeat(36)}`);
+  assert.ok(!out.includes(fake) && !out.includes('abc.def.ghi-123456') && !out.includes('b'.repeat(36)));
+  assert.equal(redact('Model bulunamadı: claude-x'), 'Model bulunamadı: claude-x', 'sıradan metin değişmez');
+  assert.equal(redact(null), '');
+});
+
+test('sağlayıcı hata ayrıntısı arayüze maskelenerek gider', async () => {
+  const { chat } = require('../src/main/assistant');
+  const fake = 'sk-ant-' + 'api03-' + 'Z'.repeat(24);
+  const fetchImpl = async () => ({ ok: false, status: 400, json: async () => ({ error: { message: `bad request for key ${fake}` } }) });
+  await assert.rejects(chat({ cfg: { provider: 'anthropic', model: 'm' }, apiKey: fake, messages: [{ role: 'user', content: '3000 portu?' }], context: '', fetchImpl }), (e) => {
+    assert.ok(!e.message.includes(fake), 'anahtar hata iletisinde görünmemeli');
+    assert.match(e.message, /Sağlayıcı hata döndürdü \(400\)/);
+    return true;
+  });
+});
+
+test('gizli bilgi denetimi: bilinen anahtar biçimlerini ve gizli dosya adlarını yakalar', () => {
+  const { scanText, BAD_NAME, OK_NAME } = require('../scripts/check-secrets');
+  const key = 'sk-ant-' + 'api03-' + 'Q'.repeat(30);
+  assert.deepEqual(scanText(`const a = 1;\nconst k = "${key}";`).map((h) => `${h.rule}:${h.line}`), ['anthropic-key:2']);
+  assert.equal(scanText('-----BEGIN ' + 'OPENSSH PRIVATE KEY-----')[0].rule, 'private-key-block');
+  assert.equal(scanText('password: "' + 'x9Kd72mQpL04vRt6' + '"')[0].rule, 'assigned-secret');
+  assert.deepEqual(scanText("placeholder=\"sk-ant-…\"; const MASK = '••••'; apiKey: ''"), [], 'yer tutucular yakalanmaz');
+  for (const f of ['.env', 'config/.env.local', 'deploy/id_rsa', 'cert.pem', 'a/b/server.key', '.npmrc', 'porty-data.json']) assert.ok(BAD_NAME.test(f) && !OK_NAME.test(f), f);
+  for (const f of ['src/main/main.js', 'README.md', 'docs/keyboard.md']) assert.ok(!BAD_NAME.test(f), f);
+  assert.ok(OK_NAME.test('.env.example'));
+});

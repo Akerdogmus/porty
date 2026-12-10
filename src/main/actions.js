@@ -11,6 +11,29 @@ const WINDIR = process.env.SystemRoot || 'C:\\Windows';
 const sys32 = (name) => path.win32.join(WINDIR, 'System32', name);
 const safeCwd = () => (process.platform === 'win32' ? path.win32.join(WINDIR, 'System32') : '/');
 
+// Porty'nin başlattığı araçların (PowerShell, taskkill, ssh, docker, ollama) hiçbiri kullanıcının ortamındaki
+// API anahtarlarına ya da parolalara ihtiyaç duymaz. Adı gizli bilgiye benzeyen değişkenler alt süreçlere aktarılmaz.
+// Uzun, açık sözcükler adın neresinde olursa olsun (PGPASSWORD, GITHUBTOKEN); kısa ve çok anlamlı olanlar yalnızca
+// ayrı bir parça olarak (API_KEY, MY_AUTH) eşleşir ki KEYBOARD ya da SESSIONNAME gibi adlar etkilenmesin.
+const SECRET_ENV = /PASSWORD|PASSWD|SECRET|TOKEN|APIKEY|CREDENTIAL|(^|_)(KEY|KEYS|PASS|PWD|AUTH|COOKIE|SESSION|PRIVATE|DSN)(_|$)/i;
+const KEEP_ENV = /^(SSH_AUTH_SOCK|SSH_AGENT_PID|XAUTHORITY|PWD|OLDPWD)$/i; // ssh-agent soketi, X oturumu, çalışma klasörü: gizli değer değil
+
+/** process.env'in gizli görünen değişkenlerden arındırılmış kopyası (+ isteğe bağlı eklemeler). */
+function safeEnv(extra = {}, source = process.env) {
+  const out = {};
+  for (const [k, v] of Object.entries(source)) if (KEEP_ENV.test(k) || !SECRET_ENV.test(k)) out[k] = v;
+  return { ...out, ...extra };
+}
+
+/** Hata metinlerinde anahtar/token görünümlü parçaları gizler (sağlayıcı yanıtı arayüze yansıtılmadan önce). */
+function redact(text) {
+  return String(text == null ? '' : text)
+    .replace(/sk-ant-[A-Za-z0-9_-]{6,}/g, 'sk-ant-••••')
+    .replace(/\b(sk-|gh[pousr]_|github_pat_|xox[abeprs]-|AKIA|AIza|npm_)[A-Za-z0-9_-]{12,}/g, '$1••••')
+    .replace(/\b(Bearer|Basic)\s+[\w.~+/=-]{8,}/gi, '$1 ••••')
+    .replace(/\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_.-]{10,}/g, '••••');
+}
+
 /** Kapatılmaması gereken PID'ler: Porty'nin kendisi ve üst süreçleri. */
 function selfPids(processes) {
   const set = new Set([process.pid]);
@@ -27,7 +50,7 @@ function selfPids(processes) {
 /** Çıkış kodunu döndürür (-1: çalıştırılamadı ya da zaman aşımı). */
 function runCode(file, args, timeout = 15000) {
   return new Promise((resolve) => {
-    execFile(file, args, { windowsHide: true, timeout, encoding: 'utf8', cwd: safeCwd() }, (err) => {
+    execFile(file, args, { windowsHide: true, timeout, encoding: 'utf8', cwd: safeCwd(), env: safeEnv() }, (err) => {
       if (!err) return resolve(0);
       resolve(Number.isInteger(err.code) ? err.code : -1);
     });
@@ -168,4 +191,4 @@ function safeLocalUrl(url) {
   return port >= 1 && port <= 65535 ? url : null;
 }
 
-module.exports = { killProcess, probePort, probePorts, safeLocalUrl, selfPids, sys32, safeCwd, winKillScript, winElevateScript, linuxElevateArgs, linuxStartTicks, EXIT };
+module.exports = { killProcess, probePort, probePorts, safeLocalUrl, selfPids, sys32, safeCwd, safeEnv, redact, winKillScript, winElevateScript, linuxElevateArgs, linuxStartTicks, EXIT };

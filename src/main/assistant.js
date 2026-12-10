@@ -5,6 +5,7 @@
 // Asistan komut ÇALIŞTIRMAZ; yalnızca öneri metni üretir.
 
 const localllm = require('./localllm');
+const { redact } = require('./actions');
 
 const SYSTEM = `Sen Porty'nin gömülü asistanısın. Porty, bilgisayardaki ağ portlarını, bu portları dinleyen süreçleri ve bağlantıları gösteren bir masaüstü uygulamasıdır.
 
@@ -139,8 +140,9 @@ async function readError(res) {
   try { const j = await res.json(); detail = (j.error && (j.error.message || j.error)) || ''; } catch { /* gövde yok */ }
   if (res.status === 401) return 'API anahtarı geçersiz ya da yetkisiz. Ayarlar > Asistan bölümünden kontrol et.';
   if (res.status === 429) return 'İstek sınırına takıldın; biraz bekleyip tekrar dene.';
-  if (res.status === 404) return 'Model bulunamadı: ' + (detail || 'model adını kontrol et.');
-  return `Sağlayıcı hata döndürdü (${res.status}). ${typeof detail === 'string' ? detail.slice(0, 200) : ''}`.trim();
+  const safe = typeof detail === 'string' ? redact(detail).slice(0, 200) : '';
+  if (res.status === 404) return 'Model bulunamadı: ' + (safe || 'model adını kontrol et.');
+  return `Sağlayıcı hata döndürdü (${res.status}). ${safe}`.trim();
 }
 
 /**

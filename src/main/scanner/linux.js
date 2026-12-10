@@ -2,6 +2,7 @@
 // Linux tarayıcısı: `ss -H -tunap` + /proc. Başka kullanıcıların süreçleri için root gerekir.
 
 const { execFile } = require('node:child_process');
+const { safeEnv } = require('../actions');
 const fs = require('node:fs');
 const os = require('node:os');
 
@@ -108,8 +109,8 @@ function osLabel() {
 
 function scanLinux() {
   return new Promise((resolve, reject) => {
-    execFile('ss', ['-H', '-tunap'], { maxBuffer: 64 * 1024 * 1024, timeout: 20000, encoding: 'utf8' }, (err, stdout) => {
-      if (err) return reject(new Error('`ss` çalıştırılamadı (iproute2 kurulu mu?): ' + err.message));
+    execFile('ss', ['-H', '-tunap'], { maxBuffer: 64 * 1024 * 1024, timeout: 20000, encoding: 'utf8', env: safeEnv() }, (err, stdout) => {
+      if (err) return reject(new Error('`ss` çalıştırılamadı (iproute2 kurulu mu?).'));
       const sockets = parseSs(stdout);
       const ctx = { boot: bootTimeMs(), hz: 100, users: passwdMap() };
       const processes = {};

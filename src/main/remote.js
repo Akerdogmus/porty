@@ -9,7 +9,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { parseSs } = require('./scanner/linux');
-const { safeCwd } = require('./actions');
+const { safeCwd, safeEnv } = require('./actions');
 
 // kullanıcı@sunucu ya da ~/.ssh/config takma adı. "-" ile başlayamaz (ssh seçeneği gibi yorumlanmasın).
 const TARGET_RE = /^(?:[A-Za-z0-9_][A-Za-z0-9._-]{0,63}@)?[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$/;
@@ -69,7 +69,7 @@ function runRemote(host, script, { timeout = 25000, spawnImpl = spawn } = {}) {
     ];
     if (host.port) args.push('-p', String(host.port));
     args.push('--', host.target, 'sh');
-    const child = spawnImpl(ssh, args, { windowsHide: true, cwd: safeCwd(), stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawnImpl(ssh, args, { windowsHide: true, cwd: safeCwd(), env: safeEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
     let out = '';
     let err = '';
     let done = false;
