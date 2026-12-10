@@ -9,7 +9,7 @@
 Bilgisayarındaki ve sunucularındaki açık portları tek ekranda gösteren masaüstü uygulaması.
 
 [![Testler](https://github.com/Akerdogmus/porty/actions/workflows/ci.yml/badge.svg)](https://github.com/Akerdogmus/porty/actions/workflows/ci.yml)
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.2.0-B7F04A)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.2.1-B7F04A)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20(deneysel)-6CB6FF)
 [![Lisans](https://img.shields.io/badge/lisans-MIT-B39DFF)](LICENSE)
 [![Claude Code ile geliştirildi](https://img.shields.io/badge/Claude%20Code-ile%20geli%C5%9Ftirildi-FFB347)](#emeği-geçenler-ve-uyarı)

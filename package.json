@@ -1,7 +1,7 @@
 {
   "name": "porty",
   "productName": "Porty",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Port ve ağ analiz uygulaması: hangi port neye hizmet ediyor, kime bağlı, hangisi boş.",
   "main": "src/main/main.js",
   "author": "Akerdogmus",

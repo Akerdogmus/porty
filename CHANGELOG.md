@@ -2,7 +2,7 @@
 
 Bu dosya Porty'nin sürümler arasındaki değişikliklerini listeler. Sürüm numaraları [Semantic Versioning](https://semver.org/lang/tr/) kurallarını izler.
 
-## Yayınlanmamış
+## 0.2.1 - 2026-12-10
 
 ### Güvenlik
 
